@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Order Confirmed</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🛒 TechStore</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="cart-icon" onclick="window.location.href='cart.html'">
+                🛒 Cart
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Success Section -->
+    <div class="container">
+        <div class="success-page">
+            <div class="success-icon">✅</div>
+            <h1>Order Placed Successfully!</h1>
+            <p>Thank you for your purchase. Your order has been confirmed.</p>
+            <div class="order-details" id="orderDetails"></div>
+            <button class="btn" onclick="continueShopping()">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 TechStore. All rights reserved.</p>
+        <p>Privacy Policy | Terms of Service | Shipping Info</p>
+    </footer>
+
+    <script src="products-data.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        // Display Order Details
+        function displayOrderDetails() {
+            const orderData = JSON.parse(localStorage.getItem('lastOrder'));
+            
+            if (!orderData) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const orderDetails = document.getElementById('orderDetails');
+            orderDetails.innerHTML = `
+                <h3 style="color: #667eea; margin-bottom: 1rem;">Order #${orderData.orderNumber}</h3>
+                <p><strong>Name:</strong> ${orderData.customer.firstName} ${orderData.customer.lastName}</p>
+                <p><strong>Email:</strong> ${orderData.customer.email}</p>
+                <p><strong>Total:</strong> $${orderData.total.toFixed(2)}</p>
+                <p style="margin-top: 1rem;">A confirmation email has been sent to ${orderData.customer.email}</p>
+            `;
+        }
+
+        // Continue Shopping
+        function continueShopping() {
+            // Clear cart
+            localStorage.removeItem('cart');
+            localStorage.removeItem('lastOrder');
+            window.location.href = 'index.html';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            displayOrderDetails();
+            // Clear cart after successful order
+            localStorage.removeItem('cart');
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>
